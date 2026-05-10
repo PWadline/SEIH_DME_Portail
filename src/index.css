@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Styles d’impression (A4)
+   ========================= */
+@media print {
+  /* Ne montrer QUE le contenu cloné dans #print-root */
+  body > *:not(#print-root) {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+  }
+
+  /* Page à imprimer — plein bord, pas de padding */
+  .print-page {
+    width: 210mm !important;       /* largeur A4 */
+    min-height: 297mm !important;  /* hauteur A4 */
+    padding: 0 !important;         /* AUCUNE marge interne */
+    background: #fff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    /* garder les couleurs (ex: bandeau bleu) */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Neutralise tout overflow/transform pouvant couper l’impression */
+  .print-neutralize {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Évite les coupures au milieu d’un bloc important */
+  .no-break,
+  .template-sheet,
+  .no-break *,
+  .template-sheet * {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Cache barres d’outils/boutons si clonés */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Aucune marge par défaut du navigateur */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* Indique au moteur d’impression : A4 SANS marge physique */
+@page {
+  size: A4;
+  margin: 0;   /* mets >0mm si tu veux un liseré autour */
+}

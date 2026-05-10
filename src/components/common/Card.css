@@ -1,0 +1,34 @@
+.card-container {
+    perspective: 1000px;
+  }
+  
+  .card-inner {
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .card-inner.flipped {
+    transform: rotateY(180deg) scale(1.05);
+  }
+  
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+  
+  .card-back {
+    transform: rotateY(180deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  }
+  
+  .card-inner.flipped .card-back {
+    transform: rotateY(180deg) scale(1.1);
+  }
+  
